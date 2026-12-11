@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>СЕКА</title>
+
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+
+<style>
+body {
+    margin: 0;
+    background: #101820;
+    color: white;
+    font-family: Arial;
+    text-align: center;
+}
+
+header {
+    background: #172b27;
+    padding: 25px;
+    font-size: 30px;
+    font-weight: bold;
+    color: #f5c542;
+}
+
+.balance {
+    margin: 20px;
+    padding: 20px;
+    background: #203b32;
+    border-radius: 15px;
+    font-size: 22px;
+}
+
+.room {
+    background: #20332d;
+    margin: 20px;
+    padding: 25px;
+    border-radius: 15px;
+}
+
+button {
+    width: 85%;
+    padding: 16px;
+    margin: 10px;
+    border: none;
+    border-radius: 12px;
+    background: #e6b83f;
+    color: #172018;
+    font-size: 18px;
+    font-weight: bold;
+}
+
+button:active {
+    transform: scale(0.97);
+}
+
+#game {
+    display: none;
+}
+
+.cards {
+    font-size: 45px;
+    margin: 30px;
+}
+</style>
+</head>
+
+<body>
+
+<header>🃏 СЕКА</header>
+
+<div class="balance">
+    👛 Баланс: <span id="money">1000</span> фишек
+</div>
+
+<div id="menu">
+
+    <h2>Добро пожаловать!</h2>
+
+    <div class="room">
+        <h2>🏠 КОМНАТА №1</h2>
+        <h3>💰 Ставка: 50 фишек</h3>
+        <p>👥 Игроков: <span id="players">0</span>/6</p>
+
+        <button onclick="joinRoom()">
+            🪑 ВОЙТИ В КОМНАТУ
+        </button>
+    </div>
+
+</div>
+
+<div id="game">
+
+    <h2>🏠 КОМНАТА №1</h2>
+    <h3>💰 Банк: <span id="bank">0</span></h3>
+
+    <div class="cards">
+        🂠 🂠 🂠
+    </div>
+
+    <p>Ожидаем игроков...</p>
+
+    <button onclick="leaveRoom()">
+        🚪 ВЫЙТИ
+    </button>
+
+</div>
+
+<script>
+
+let money = 1000;
+let players = 0;
+let joined = false;
+
+function update() {
+    document.getElementById("money").innerText = money;
+    document.getElementById("players").innerText = players;
+}
+
+function joinRoom() {
+
+    if (joined) return;
+
+    if (money < 50) {
+        alert("Недостаточно фишек!");
+        return;
+    }
+
+    if (players >= 6) {
+        alert("Комната заполнена!");
+        return;
+    }
+
+    money -= 50;
+    players++;
+    joined = true;
+
+    document.getElementById("bank").innerText = players * 50;
+    document.getElementById("menu").style.display = "none";
+    document.getElementById("game").style.display = "block";
+
+    update();
+}
+
+function leaveRoom() {
+
+    if (!joined) return;
+
+    money += 50;
+    players--;
+    joined = false;
+
+    document.getElementById("menu").style.display = "block";
+    document.getElementById("game").style.display = "none";
+
+    update();
+}
+
+if (window.Telegram && window.Telegram.WebApp) {
+    Telegram.WebApp.ready();
+    Telegram.WebApp.expand();
+}
+
+update();
+
+</script>
+
+</body>
+</html>
